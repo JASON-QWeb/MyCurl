@@ -4,17 +4,17 @@
 
 # MyCurl
 
-**把 AI 或文档给的 `curl` 命令直接存成接口库**
+**轻量 API 调试工具，粘贴 `curl` 自动保存归档请求。**
 
-免拆 URL · 自动收好 API Key · 数据只存本地
+桌面端 Rust 引擎 · 请求按域名自动归档 · 数据只存本地
 
 **简体中文** · [English](README.en.md)
 
-[快速开始](#快速开始) · [核心工作流](#粘贴即归档) · [更多能力](#更多顺手的能力) · [快捷键](#常用快捷键)
+[下载 macOS 版](https://github.com/JASON-QWeb/MyCurl/releases/latest) · [快速开始](#快速开始) 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](LICENSE)
 ![Platform](https://img.shields.io/badge/macOS%2011%2B-Apple%20Silicon%20%2F%20Intel-111827?style=flat-square)
-![Stack](https://img.shields.io/badge/Tauri%20v2-Rust%20%2B%20Node-3b82f6?style=flat-square)
+![Stack](https://img.shields.io/badge/Tauri%20v2-Rust-3b82f6?style=flat-square)
 ![Local-First](https://img.shields.io/badge/存储-纯本地%20·%20免登录-f59e0b?style=flat-square)
 
 </div>
@@ -66,7 +66,7 @@ curl 'https://api.openai.com/v1/chat/completions' \
 
 ## 快速开始
 
-### 1. 最快本地试用（仅需 Node.js 20+）
+### 1. 在浏览器中试用（需 Node.js 20.18.1+）
 
 无需安装 Rust，直接启动本地 Web 服务并在浏览器打开，数据同样保存在 `~/.mycurl/`：
 
@@ -88,7 +88,7 @@ npm start
 > xattr -cr /Applications/MyCurl.app
 > ```
 
-### 3. 从源码运行或打包桌面端（需 Node.js 20+ 与 Rust 1.77+）
+### 3. 从源码运行或打包桌面端
 
 ```bash
 # 启动 Tauri 桌面开发模式
@@ -120,8 +120,8 @@ npm run tauri:build:universal
 - **导入**：支持 **OpenAPI、Postman Collection v2.1、Apifox、HAR、`.http`、`.env` 环境变量、MyCurl 备份** 以及单条/多条 `cURL`。
 - **导出**：支持按单条请求或整个目录导出脱敏 **Markdown 文档**、**脱敏 Postman 集合**、**`.http` 文件**，或生成清爽 `cURL`（默认去除多余 `-sS -L`）、JavaScript `fetch`、Python `requests` 代码；导出代码支持在「密钥脱敏 / 保留 `{{变量}}` / 填充明文」三种模式间切换。
 
-**本地优先，中英双语**
-桌面端基于 Tauri v2 与 Rust HTTP 引擎构建，免登录、无云端强制同步。所有工作区、密钥与响应历史默认原子写入本机 `~/.mycurl/`（可通过 `MYCURL_DATA_DIR` 环境变量自定义路径），并自带定期滚动备份。设置中支持一键切换简体中文与 English。
+**本地优先**
+免登录。所有工作区、密钥与响应历史默认原子写入本机 `~/.mycurl/`（可通过 `MYCURL_DATA_DIR` 环境变量自定义路径），并自带定期滚动备份
 
 ---
 

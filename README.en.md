@@ -4,17 +4,17 @@
 
 # MyCurl
 
-**Paste any `curl` command from AI or docs to save it as a clean API collection**
+**A lightweight API client for saving and testing requests from pasted `curl` commands.**
 
-No manual URL splitting · Auto-extracted API keys · 100% local storage
+Rust engine on desktop · Requests grouped by host · Local storage
 
 [简体中文](README.md) · **English**
 
-[Quick Start](#quick-start) · [Core Workflow](#paste-to-organize) · [Features](#built-for-daily-api-work) · [Shortcuts](#keyboard-shortcuts)
+[Download for macOS](https://github.com/JASON-QWeb/MyCurl/releases/latest) · [Quick Start](#quick-start)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=flat-square)](LICENSE)
 ![Platform](https://img.shields.io/badge/macOS%2011%2B-Apple%20Silicon%20%2F%20Intel-111827?style=flat-square)
-![Stack](https://img.shields.io/badge/Tauri%20v2-Rust%20%2B%20Node-3b82f6?style=flat-square)
+![Stack](https://img.shields.io/badge/Tauri%20v2-Rust-3b82f6?style=flat-square)
 ![Local-First](https://img.shields.io/badge/Storage-Local%20·%20No%20Login-f59e0b?style=flat-square)
 
 </div>
@@ -40,7 +40,7 @@ curl 'https://api.openai.com/v1/chat/completions' \
   -H 'Content-Type: application/json' \
   --data-raw '{
     "model": "gpt-4o-mini",
-    "messages": [{ "role": "user", "content": "Hello!" }],
+    "messages": [{ "role": "user", "content": "What model are you?" }],
     "stream": false
   }' | jq -r '.choices[0].message.content // .error.message // .'
 ```
@@ -66,7 +66,7 @@ Click **Import & Open**, and MyCurl handles four things automatically:
 
 ## Quick Start
 
-### 1. Fastest Local Trial (Node.js 20+ only)
+### 1. Run in Your Browser (Node.js 20.18.1+)
 
 Try MyCurl without installing Rust. This starts a local Node server and opens the app in your browser while storing data in `~/.mycurl/`:
 
@@ -88,7 +88,7 @@ Download the latest macOS installer from [**Releases**](https://github.com/JASON
 > xattr -cr /Applications/MyCurl.app
 > ```
 
-### 3. Run or Build the Desktop App from Source (Node.js 20+ & Rust 1.77+)
+### 3. Run or Build the Desktop App from Source (Node.js 20.18.1+ & Rust stable)
 
 ```bash
 # Start Tauri desktop dev mode
@@ -120,8 +120,8 @@ In request or folder Auth tabs, click the **Secrets** dropdown next to the token
 - **Import**: Supports **OpenAPI, Postman Collection v2.1, Apifox, HAR, `.http`, `.env` environments, MyCurl backups**, and single or multi-command `cURL`.
 - **Export**: Export a single request or an entire folder as masked **Markdown docs**, **masked Postman collections**, **`.http` files**, or clean `cURL` (without noisy `-sS -L` flags), JavaScript `fetch`, and Python `requests` snippets — with selectable secret modes (**Mask**, **Keep `{{variable}}`**, or **Raw**).
 
-**Local-first & bilingual UI**
-The desktop app runs on Tauri v2 and a Rust HTTP engine (with a Node server fallback for local browser use). No account required. Workspaces, secrets, and response history are written atomically to `~/.mycurl/` (overridable via `MYCURL_DATA_DIR`) with rolling local backups. Switch between English and Simplified Chinese anytime in Settings.
+**Local-first**
+No account required. Workspaces, secrets, and response history are written atomically to `~/.mycurl/` (overridable via `MYCURL_DATA_DIR`) with rolling local backups.
 
 ---
 
